@@ -1,0 +1,22 @@
+[
+    {
+        "id": "e57f57c5f2ce0f25",
+        "type": "function",
+        "z": "944c557f10e18ab8",
+        "name": "function 4",
+        "func": "msg.payload = msg.payload.toString() + \"*\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 1520,
+        "wires": [
+            [
+                "1ebe60e67b44c859"
+            ]
+        ]
+    }
+]

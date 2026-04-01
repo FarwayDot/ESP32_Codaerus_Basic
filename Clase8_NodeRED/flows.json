@@ -1,0 +1,540 @@
+[
+    {
+        "id": "944c557f10e18ab8",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "bf4a242b4e991c5e",
+        "type": "inject",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            },
+            {
+                "p": "struc1",
+                "v": "{\"pwm_val\":\"5\",\"pwm_unit\":\"rpm\",\"pwm_config:\":{\"duty\":\"20\",\"freq\":\"100\",\"timer:\":{\"CNT\":\"0x11\",\"CR\":\"0xF4\"}}}",
+                "vt": "json"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "Mundo",
+        "payload": "Hola",
+        "payloadType": "str",
+        "x": 350,
+        "y": 480,
+        "wires": [
+            [
+                "a0d94b4098d5efb0"
+            ]
+        ]
+    },
+    {
+        "id": "a0d94b4098d5efb0",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "aee93d238208ec46",
+        "type": "inject",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Msg2",
+        "payloadType": "str",
+        "x": 270,
+        "y": 660,
+        "wires": [
+            [
+                "c148ef47f2362363"
+            ]
+        ]
+    },
+    {
+        "id": "5df13b61df7cbdc7",
+        "type": "function",
+        "z": "944c557f10e18ab8",
+        "name": "function 1",
+        "func": "\nmsg.payload = \"Msg1_Modified\"\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 560,
+        "wires": [
+            [
+                "15bd357dbc4c8e2b"
+            ]
+        ]
+    },
+    {
+        "id": "c148ef47f2362363",
+        "type": "switch",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Msg1",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 450,
+        "y": 660,
+        "wires": [
+            [
+                "5df13b61df7cbdc7"
+            ],
+            [
+                "41c32a235930f7a4"
+            ]
+        ]
+    },
+    {
+        "id": "41c32a235930f7a4",
+        "type": "delay",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 640,
+        "y": 660,
+        "wires": [
+            [
+                "15bd357dbc4c8e2b"
+            ]
+        ]
+    },
+    {
+        "id": "15bd357dbc4c8e2b",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "fbe2e141199bd3e0",
+        "type": "serial in",
+        "z": "944c557f10e18ab8",
+        "d": true,
+        "name": "Serial_ESP32",
+        "serial": "9aa1278c80c7f490",
+        "x": 450,
+        "y": 780,
+        "wires": [
+            [
+                "ccba225506079f9a",
+                "17f38c0e2951501d"
+            ]
+        ]
+    },
+    {
+        "id": "ccba225506079f9a",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "17f38c0e2951501d",
+        "type": "function",
+        "z": "944c557f10e18ab8",
+        "name": "function 2",
+        "func": "msg.payload = msg.payload.split(\" \")[1];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 660,
+        "y": 900,
+        "wires": [
+            [
+                "48ee2589f0d91dd4",
+                "ceb891c0e8edb569"
+            ]
+        ]
+    },
+    {
+        "id": "ceb891c0e8edb569",
+        "type": "ui_gauge",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "group": "da2545c6e9a94e37",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Contador",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "255",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 880,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "48ee2589f0d91dd4",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "e1f1ad041dd3e0e8",
+        "type": "inject",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "a",
+        "payloadType": "str",
+        "x": 290,
+        "y": 1140,
+        "wires": [
+            [
+                "679e4e23d54da9b0"
+            ]
+        ]
+    },
+    {
+        "id": "054c8587742e807c",
+        "type": "inject",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "b",
+        "payloadType": "str",
+        "x": 290,
+        "y": 1220,
+        "wires": [
+            [
+                "679e4e23d54da9b0"
+            ]
+        ]
+    },
+    {
+        "id": "679e4e23d54da9b0",
+        "type": "function",
+        "z": "944c557f10e18ab8",
+        "name": "function 3",
+        "func": "if(msg.payload == 'a')\n{\n    return msg\n}\nelse if (msg.payload == 'b')   \n{\n    return msg\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 1180,
+        "wires": [
+            [
+                "366c6ad514fb8ba9",
+                "0ea1b3cd14f18510",
+                "a8722cc33dab6d33"
+            ]
+        ]
+    },
+    {
+        "id": "366c6ad514fb8ba9",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "0ea1b3cd14f18510",
+        "type": "serial out",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "serial": "9aa1278c80c7f490",
+        "x": 750,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "a8722cc33dab6d33",
+        "type": "ui_text",
+        "z": "944c557f10e18ab8",
+        "group": "da2545c6e9a94e37",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "mensaje",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 780,
+        "y": 1340,
+        "wires": []
+    },
+    {
+        "id": "e425663b20b71f7b",
+        "type": "ui_slider",
+        "z": "944c557f10e18ab8",
+        "name": "",
+        "label": "slider",
+        "tooltip": "",
+        "group": "da2545c6e9a94e37",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "256",
+        "step": 1,
+        "className": "",
+        "x": 270,
+        "y": 1520,
+        "wires": [
+            [
+                "e57f57c5f2ce0f25",
+                "ae55c2b90d87ea5c"
+            ]
+        ]
+    },
+    {
+        "id": "1ebe60e67b44c859",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 1520,
+        "wires": []
+    },
+    {
+        "id": "e57f57c5f2ce0f25",
+        "type": "function",
+        "z": "944c557f10e18ab8",
+        "name": "function 4",
+        "func": "msg.payload = msg.payload.toString() + \"*\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 1520,
+        "wires": [
+            [
+                "1ebe60e67b44c859"
+            ]
+        ]
+    },
+    {
+        "id": "ae55c2b90d87ea5c",
+        "type": "debug",
+        "z": "944c557f10e18ab8",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 1600,
+        "wires": []
+    },
+    {
+        "id": "9aa1278c80c7f490",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM4",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "da2545c6e9a94e37",
+        "type": "ui_group",
+        "name": "Contador",
+        "tab": "55defeea3746575a",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "55defeea3746575a",
+        "type": "ui_tab",
+        "name": "ClaseCodearus",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ce5b2079980e52ca",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

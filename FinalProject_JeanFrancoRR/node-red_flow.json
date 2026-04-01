@@ -1,0 +1,449 @@
+[
+    {
+        "id": "632d59822a05dc38",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "867492f3bffd0524",
+        "type": "mqtt in",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "topic": "json_topic",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "298b1f110e10707d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 280,
+        "y": 280,
+        "wires": [
+            [
+                "ac65f96615b44a33",
+                "96c973a99061a1f7",
+                "77f3951fc1bb0ab4",
+                "6d843e34eeca7fb4",
+                "343c451699f269fb"
+            ]
+        ]
+    },
+    {
+        "id": "ac65f96615b44a33",
+        "type": "change",
+        "z": "632d59822a05dc38",
+        "name": "Temperature",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "msg.payload.temp",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 550,
+        "y": 180,
+        "wires": [
+            [
+                "d95cc97f218a7d80"
+            ]
+        ]
+    },
+    {
+        "id": "96c973a99061a1f7",
+        "type": "change",
+        "z": "632d59822a05dc38",
+        "name": "Angle",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "msg.payload.ang",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 530,
+        "y": 280,
+        "wires": [
+            [
+                "6e99421052e8f5ca"
+            ]
+        ]
+    },
+    {
+        "id": "77f3951fc1bb0ab4",
+        "type": "change",
+        "z": "632d59822a05dc38",
+        "name": "Control",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "msg.payload.control",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 500,
+        "wires": [
+            [
+                "516f00611cd8d71f",
+                "eb11dbdb4bdf4c18"
+            ]
+        ]
+    },
+    {
+        "id": "d95cc97f218a7d80",
+        "type": "ui_gauge",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "group": "c431f52efd63876c",
+        "order": 0,
+        "width": "6",
+        "height": "6",
+        "gtype": "gage",
+        "title": "Temperatura de la cámara",
+        "label": "°C",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 890,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "6e99421052e8f5ca",
+        "type": "ui_gauge",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "group": "1ebbfea887932fa8",
+        "order": 5,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "PWM del servomotor",
+        "label": "Duty (%)",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": "180",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 880,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "03e7693248f826c2",
+        "type": "ui_switch",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "label": "Cambiar Control",
+        "tooltip": "",
+        "group": "6d25940312665ae3",
+        "order": 2,
+        "width": "6",
+        "height": "2",
+        "passthru": true,
+        "decouple": "false",
+        "topic": "payload",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 860,
+        "y": 340,
+        "wires": [
+            [
+                "9c0e323f0ea4d348"
+            ]
+        ]
+    },
+    {
+        "id": "516f00611cd8d71f",
+        "type": "ui_led",
+        "z": "632d59822a05dc38",
+        "order": 3,
+        "group": "6d25940312665ae3",
+        "width": "6",
+        "height": "2",
+        "label": "Control Panel",
+        "labelPlacement": "right",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#008000",
+                "value": "1",
+                "valueType": "num"
+            },
+            {
+                "color": "#ffffff",
+                "value": "0",
+                "valueType": "num"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Panel Status",
+        "x": 850,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "eb11dbdb4bdf4c18",
+        "type": "ui_led",
+        "z": "632d59822a05dc38",
+        "order": 3,
+        "group": "6d25940312665ae3",
+        "width": "6",
+        "height": "2",
+        "label": "Control Remoto",
+        "labelPlacement": "right",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "0",
+                "valueType": "num"
+            },
+            {
+                "color": "#ffffff",
+                "value": "1",
+                "valueType": "num"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Remote Status",
+        "x": 860,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "7116fd6522d041a1",
+        "type": "ui_slider",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "label": "Remote PWM Control",
+        "tooltip": "",
+        "group": "1ebbfea887932fa8",
+        "order": 5,
+        "width": "6",
+        "height": "2",
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "180",
+        "step": 1,
+        "className": "",
+        "x": 840,
+        "y": 680,
+        "wires": [
+            [
+                "82b4da52cb7cdbd5"
+            ]
+        ]
+    },
+    {
+        "id": "82b4da52cb7cdbd5",
+        "type": "mqtt out",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "topic": "sld",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "298b1f110e10707d",
+        "x": 1210,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "6d843e34eeca7fb4",
+        "type": "function",
+        "z": "632d59822a05dc38",
+        "name": "function 1",
+        "func": "if(msg.payload.ev == 1)\n{   \n    //Actualizar switch\n    msg.payload = msg.payload.control;\n    return msg;\n}\nelse\n{\n    //No actualizar switch\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 340,
+        "wires": [
+            [
+                "03e7693248f826c2"
+            ]
+        ]
+    },
+    {
+        "id": "9c0e323f0ea4d348",
+        "type": "mqtt out",
+        "z": "632d59822a05dc38",
+        "name": "",
+        "topic": "ev_ret",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "298b1f110e10707d",
+        "x": 1210,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "343c451699f269fb",
+        "type": "debug",
+        "z": "632d59822a05dc38",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "298b1f110e10707d",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "192.168.0.101",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "c431f52efd63876c",
+        "type": "ui_group",
+        "name": "Temperatura",
+        "tab": "866a4852d7b6bb3e",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "1ebbfea887932fa8",
+        "type": "ui_group",
+        "name": "Servomotor",
+        "tab": "866a4852d7b6bb3e",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6d25940312665ae3",
+        "type": "ui_group",
+        "name": "Tipo de Control",
+        "tab": "866a4852d7b6bb3e",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "866a4852d7b6bb3e",
+        "type": "ui_tab",
+        "name": "MAIN",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "b8b6c37266805361",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-ui-led": "0.4.11"
+        }
+    }
+]
